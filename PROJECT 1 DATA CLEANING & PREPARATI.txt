@@ -1,0 +1,205 @@
+PROJECT 1: DATA CLEANING & PREPARATION USING POWER QUERY
+
+Project Overview
+This project focused on cleaning, validating, and preparing a raw sales dataset using Microsoft Excel Power Query. The dataset contained customer orders, product information, payment methods, shipping details, and sales records.
+
+The goal of the project was to transform the raw dataset into a clean, analysis-ready dataset using a structured ETL-style workflow.
+
+--------------------------------------------------
+
+TOOLS USED
+• Microsoft Excel
+• Power Query
+
+--------------------------------------------------
+
+DATASET DETAILS
+Total Rows: 1,200
+Total Columns: 14
+
+Key Columns:
+• OrderID
+• Date
+• CustomerID
+• Product
+• Quantity
+• UnitPrice
+• ShippingAddress
+• PaymentMethod
+• OrderStatus
+• TrackingNumber
+• ItemsInCart
+• CouponCode
+• ReferralSource
+• TotalPrice
+
+--------------------------------------------------
+
+PROJECT OBJECTIVES
+• Handle missing values
+• Clean and standardize text fields
+• Remove duplicate records
+• Validate pricing calculations
+• Correct data formats
+• Create a structured query dependency workflow
+• Prepare data for reporting and dashboarding
+
+--------------------------------------------------
+
+QUERY DEPENDENCY WORKFLOW
+
+The project was divided into multiple Power Query stages to simulate a real-world ETL pipeline.
+
+Workflow Structure:
+
+Raw_Data
+↓
+Cleaned_Data
+↓
+Validated_Data
+↓
+Final_Report_Table
+
+Explanation of Stages:
+
+1. Raw_Data
+Contains the original imported dataset without modifications.
+
+2. Cleaned_Data
+Contains all data-cleaning transformations including:
+• Missing value handling
+• Text cleaning
+• Duplicate checks
+• Data type corrections
+
+3. Validated_Data
+Contains business-rule validation checks including:
+• Calculated total verification
+• Data quality validation logic
+
+4. Final_Report_Table
+Contains the final cleaned and analysis-ready dataset prepared for reporting and visualization.
+
+--------------------------------------------------
+
+DATA CLEANING PROCESS
+
+Step 1: Imported Dataset
+Imported the Excel dataset into Power Query using:
+Data → From Table/Range
+
+--------------------------------------------------
+
+Step 2: Handled Missing Values
+The CouponCode column contained null values.
+
+Action Taken:
+• Replaced null values with:
+"No Coupon"
+
+Reason:
+This improves readability and prevents issues during analysis.
+
+--------------------------------------------------
+
+Step 3: Cleaned ReferralSource Column
+Checked the ReferralSource column for inconsistencies such as:
+• Extra spaces
+• Formatting inconsistencies
+• Hidden characters
+
+Actions Taken:
+• Applied Trim function
+• Applied Clean function
+• Standardized text formatting
+
+Reason:
+Ensures consistency during filtering and analysis.
+
+--------------------------------------------------
+
+Step 4: Removed Duplicate Records
+Checked the OrderID column for duplicate values.
+
+Findings:
+• No duplicate OrderIDs were found.
+
+Reason:
+OrderID should remain unique for accurate transaction reporting.
+
+--------------------------------------------------
+
+Step 5: Corrected Data Types
+Validated and corrected column data types.
+
+Examples:
+• Date → Date format
+• Quantity → Whole Number
+• UnitPrice → Decimal Number
+• TotalPrice → Decimal Number
+• TrackingNumber → Text
+
+Reason:
+Correct data types improve calculations and analytical accuracy.
+
+--------------------------------------------------
+
+Step 6: Created Validation Logic
+Created a custom column called:
+CalculatedTotal
+
+Formula Used:
+Quantity × UnitPrice
+
+Purpose:
+To verify whether calculated totals matched the existing TotalPrice values.
+
+--------------------------------------------------
+
+Step 7: Added Validation Status Column
+Created a conditional column called:
+Validation_Status
+
+Logic:
+• If CalculatedTotal equals TotalPrice → "Correct"
+• Else → "Check"
+
+Reason:
+This ensures pricing accuracy and supports quality assurance.
+
+--------------------------------------------------
+
+Step 8: Extracted Date Information
+Created additional date transformation columns:
+• Month Name
+• Month Number
+
+Reason:
+Supports trend analysis and dashboard reporting.
+
+--------------------------------------------------
+
+Step 9: Created Final Reporting Table
+Built the Final_Report_Table query containing the cleaned and validated dataset ready for:
+• Reporting
+• Dashboard creation
+• Data visualization
+• Business analysis
+
+--------------------------------------------------
+
+KEY SKILLS DEMONSTRATED
+• Data Cleaning
+• Power Query Transformation
+• ETL Workflow Design
+• Data Validation
+• Query Referencing
+• Data Preparation
+• Business Rule Validation
+• Date Transformation
+• Excel Analytics
+
+--------------------------------------------------
+
+PROJECT OUTCOME
+The raw dataset was successfully transformed into a clean, validated, and analysis-ready dataset using a structured Power Query workflow. The project demonstrates practical data-cleaning, validation, and transformation skills commonly used in real-world analytics environments.
